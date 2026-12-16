@@ -1,0 +1,58 @@
+// Traversal Algos
+
+// HandTyped by Sai Charan Gottipalli
+
+1) DFS:
+
+List<Integer> list=new ArrayList<>();
+if 'n' is the max node
+int vis[]=new int[n+1];
+for(int i=0;i<=n;i++){ // works for disconnected components aswell,
+ // skip if only dfs of this node is a target
+    if(!vis[i]){
+        dfs(adj,i,vis,list);
+    }
+}
+
+
+public static void dfs(List<List<Integer>> adj,int node,int vis[],List<Integer>){
+    if(vis[node]) return;
+    vis[node]=1;
+    list.add(node);
+    for(int i=0:adj.get(node)){
+        if(vis[i]==0){
+            dfs(adj,i,vis,list);
+        }
+    }
+}
+
+2. BFS :
+if 'n' is the max node
+
+List<Integer> list=new ArrayList<>();
+Queue<Integer> =new LinkedList<>();
+
+
+public static void bfs(int node,int vis[],Queue<Integer> q,List<Integer> list){
+    q.add(node);
+    vis[node]=1;
+    while(q.size()>0){
+        int sz=q.size(); // preserve the size
+        for(int i=0;i<sz;i++){
+            int temp=q.poll();
+            list.add(temp);
+            for(int i:adj.get(temp)){ // visit its unvisited nodes
+                if(vis[i]==0){
+                    q.add(i);
+                    vis[i]=1; // mark as visited
+                }
+            }
+        }
+    }
+}
+
+
+3. Multi-Source BFS:
+
+instead of adding a single source to the queue,we add
+multiple sources and mark them as visited an then followed by the usual BFS
