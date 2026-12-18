@@ -1,0 +1,29 @@
+// Dijkstra's Algorithm
+
+// HandTyped by Sai Charan Gottipalli
+
+Dij(int V,List<List<int[]>> adj,int src){
+    int dist[]=new int[V]; // assuming 0 to V-1 nodes
+    Arrays.fill(dist,Integer.MAX_VALUE);
+    PriorityQueue<int[]> pq=new PriorityQueue<>((a,b)->{
+        return Integer.compare(a[0]-b[0]);
+    });
+    dist[src]=0;
+    pq.add(new int[]{0,src});
+
+    while(pq.size()>0){
+        int curr[]=pq.poll();
+        int d=curr[0];
+        int node=curr[1];
+        if(d>dist[node]) continue; // skip outdated heap enteries
+        for(int edge[]:adj.get(node)){
+            int nei=edge[0];
+            int d=edge[1];
+            if(d+wt<dist[nei]){
+                dist[nei]=wt+d;
+                pq.add(new int[]{dist[nei],nei});
+            }
+        }
+    }
+    return dist;
+}

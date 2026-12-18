@@ -1,0 +1,26 @@
+// Shortest Path Algorithm for Unweighted Graph ( BFS )
+
+// HandTyped by Sai Charan Gottipalli
+
+int vis[]=new int[n+1];
+Arrays.fill(vis,-1);
+
+//  say 'src' is the node we start with. 
+Queue<Integer> q=new LinkedList<>();
+vis[src]=0;
+q.add(src);
+
+while(q.size()>0){
+    int temp=q.poll();
+    for(int node:adj.get(temp)){
+        if(vis[node]==-1){
+            vis[node]=vis[temp]+1;
+            q.add(node);
+        }
+    }
+}
+
+
+// Here each of the 'vis' array will store the shortest path to each of the node. 
+// weight of each edge will be the same. 
+// Practice Questions (Leetcode 1971)
